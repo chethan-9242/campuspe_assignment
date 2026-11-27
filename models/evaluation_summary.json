@@ -1,0 +1,315 @@
+{
+  "split_sizes": {
+    "train": 1260,
+    "val": 270,
+    "test": 270
+  },
+  "model_comparison": {
+    "Baseline (TF-IDF + Rules)": {
+      "train": {
+        "accuracy": 0.7714,
+        "macro_f1": 0.7308,
+        "weighted_f1": 0.7756,
+        "f1_unsuitable": 0.9023,
+        "f1_partial": 0.4783,
+        "f1_suitable": 0.8117,
+        "score_mae": 17.859,
+        "score_rmse": 20.035,
+        "score_r2": 0.5064
+      },
+      "val": {
+        "accuracy": 0.7593,
+        "macro_f1": 0.7221,
+        "weighted_f1": 0.7648,
+        "f1_unsuitable": 0.898,
+        "f1_partial": 0.4754,
+        "f1_suitable": 0.7928,
+        "score_mae": 18.556,
+        "score_rmse": 20.656,
+        "score_r2": 0.4915
+      },
+      "test": {
+        "accuracy": 0.7481,
+        "macro_f1": 0.6997,
+        "weighted_f1": 0.7501,
+        "f1_unsuitable": 0.8889,
+        "f1_partial": 0.4138,
+        "f1_suitable": 0.7965,
+        "score_mae": 18.453,
+        "score_rmse": 20.64,
+        "score_r2": 0.4838
+      }
+    },
+    "Logistic + Ridge (L2)": {
+      "train": {
+        "accuracy": 0.9087,
+        "macro_f1": 0.8944,
+        "weighted_f1": 0.9115,
+        "f1_unsuitable": 0.9744,
+        "f1_partial": 0.7905,
+        "f1_suitable": 0.9184,
+        "score_mae": 4.215,
+        "score_rmse": 5.648,
+        "score_r2": 0.9608
+      },
+      "val": {
+        "accuracy": 0.9037,
+        "macro_f1": 0.8875,
+        "weighted_f1": 0.9062,
+        "f1_unsuitable": 0.9718,
+        "f1_partial": 0.7759,
+        "f1_suitable": 0.915,
+        "score_mae": 4.19,
+        "score_rmse": 5.5,
+        "score_r2": 0.9639
+      },
+      "test": {
+        "accuracy": 0.9333,
+        "macro_f1": 0.9202,
+        "weighted_f1": 0.9339,
+        "f1_unsuitable": 0.9778,
+        "f1_partial": 0.8393,
+        "f1_suitable": 0.9435,
+        "score_mae": 4.645,
+        "score_rmse": 6.282,
+        "score_r2": 0.9522
+      }
+    },
+    "MLP Neural Net (Adam)": {
+      "train": {
+        "accuracy": 0.9325,
+        "macro_f1": 0.9196,
+        "weighted_f1": 0.9336,
+        "f1_unsuitable": 0.9804,
+        "f1_partial": 0.8369,
+        "f1_suitable": 0.9416,
+        "score_mae": 4.224,
+        "score_rmse": 5.645,
+        "score_r2": 0.9608
+      },
+      "val": {
+        "accuracy": 0.9296,
+        "macro_f1": 0.9147,
+        "weighted_f1": 0.9303,
+        "f1_unsuitable": 0.9773,
+        "f1_partial": 0.8257,
+        "f1_suitable": 0.9412,
+        "score_mae": 4.411,
+        "score_rmse": 5.766,
+        "score_r2": 0.9604
+      },
+      "test": {
+        "accuracy": 0.9333,
+        "macro_f1": 0.9185,
+        "weighted_f1": 0.9331,
+        "f1_unsuitable": 0.9778,
+        "f1_partial": 0.8333,
+        "f1_suitable": 0.9444,
+        "score_mae": 4.921,
+        "score_rmse": 6.74,
+        "score_r2": 0.945
+      }
+    },
+    "GBDT Ensemble": {
+      "train": {
+        "accuracy": 0.9389,
+        "macro_f1": 0.9215,
+        "weighted_f1": 0.9374,
+        "f1_unsuitable": 0.9782,
+        "f1_partial": 0.8344,
+        "f1_suitable": 0.9521,
+        "score_mae": 2.937,
+        "score_rmse": 3.937,
+        "score_r2": 0.9809
+      },
+      "val": {
+        "accuracy": 0.9222,
+        "macro_f1": 0.8997,
+        "weighted_f1": 0.9202,
+        "f1_unsuitable": 0.9718,
+        "f1_partial": 0.7879,
+        "f1_suitable": 0.9394,
+        "score_mae": 3.35,
+        "score_rmse": 4.641,
+        "score_r2": 0.9743
+      },
+      "test": {
+        "accuracy": 0.937,
+        "macro_f1": 0.9172,
+        "weighted_f1": 0.9338,
+        "f1_unsuitable": 0.9832,
+        "f1_partial": 0.8211,
+        "f1_suitable": 0.9474,
+        "score_mae": 3.969,
+        "score_rmse": 5.71,
+        "score_r2": 0.9605
+      }
+    }
+  },
+  "cv_5fold_gbdt": {
+    "macro_f1_mean": 0.8913,
+    "macro_f1_std": 0.0203,
+    "rmse_mean": 5.061,
+    "rmse_std": 0.297
+  },
+  "final_model": "MLP Neural Net (Adam)",
+  "confusion_matrix": [
+    [
+      88,
+      0,
+      0
+    ],
+    [
+      4,
+      45,
+      5
+    ],
+    [
+      0,
+      9,
+      119
+    ]
+  ],
+  "category_performance": {
+    "Backend Engineering": {
+      "count": 37,
+      "accuracy": 0.973,
+      "mae": 5.606
+    },
+    "Data Analytics": {
+      "count": 49,
+      "accuracy": 0.878,
+      "mae": 5.264
+    },
+    "Data Science / ML": {
+      "count": 46,
+      "accuracy": 0.891,
+      "mae": 4.675
+    },
+    "DevOps / Cloud": {
+      "count": 46,
+      "accuracy": 0.935,
+      "mae": 3.883
+    },
+    "Frontend / Full-Stack": {
+      "count": 47,
+      "accuracy": 1.0,
+      "mae": 4.986
+    },
+    "Product Management": {
+      "count": 45,
+      "accuracy": 0.933,
+      "mae": 5.232
+    }
+  },
+  "archetype_performance": {
+    "cross_domain_partial": {
+      "count": 45,
+      "accuracy": 0.956,
+      "mae": 3.269
+    },
+    "keyword_stuffer": {
+      "count": 19,
+      "accuracy": 0.895,
+      "mae": 6.393
+    },
+    "missing_info_strong": {
+      "count": 12,
+      "accuracy": 0.833,
+      "mae": 6.081
+    },
+    "overqualified_mismatch": {
+      "count": 4,
+      "accuracy": 1.0,
+      "mae": 6.045
+    },
+    "partial_exp_gap": {
+      "count": 36,
+      "accuracy": 0.722,
+      "mae": 5.997
+    },
+    "partial_skill_gap": {
+      "count": 48,
+      "accuracy": 0.958,
+      "mae": 5.988
+    },
+    "strong_match": {
+      "count": 79,
+      "accuracy": 1.0,
+      "mae": 3.77
+    },
+    "wrong_domain": {
+      "count": 27,
+      "accuracy": 1.0,
+      "mae": 5.997
+    }
+  },
+  "error_cases": [
+    {
+      "pair_id": "0ab7c35f1a",
+      "job_category": "Data Science / ML",
+      "job_title": "Junior Data Scientist",
+      "archetype": "partial_skill_gap",
+      "true_label": "Suitable",
+      "pred_label": "Partially Suitable",
+      "true_score": 72.56,
+      "pred_score": 88.56,
+      "resume_snippet": "Candidate Profile Education: M.S. in Machine Learning Work History (2023 - Present): Applied AI Engineer at TechCorp. Technical Skills: Deep Learning, mlflow, sql, statistics  Experience Highlights: - Delivered hyperpara"
+    },
+    {
+      "pair_id": "7aa5d601ff",
+      "job_category": "Data Analytics",
+      "job_title": "Data Analyst",
+      "archetype": "keyword_stuffer",
+      "true_label": "Partially Suitable",
+      "pred_label": "Unsuitable",
+      "true_score": 46.41,
+      "pred_score": 33.26,
+      "resume_snippet": "Candidate Profile Education: B.A. in History Work History (2024 - Present): Product Data Analyst at TechCorp. Technical Skills: azure, excel, helm, jenkins  Summary: Dynamic, cutting-edge, synergy, cloud-native, disrupti"
+    },
+    {
+      "pair_id": "3ee403a464",
+      "job_category": "Product Management",
+      "job_title": "Product Manager",
+      "archetype": "partial_exp_gap",
+      "true_label": "Partially Suitable",
+      "pred_label": "Suitable",
+      "true_score": 66.69,
+      "pred_score": 78.86,
+      "resume_snippet": "Candidate Profile Education: B.Tech in Computer Science Total Experience: 0 years in Product Management. Technical Skills: a/b testing, agile, product strategy, scrum, stakeholder management, user research  Experience Hi"
+    },
+    {
+      "pair_id": "777167e1f4",
+      "job_category": "Data Analytics",
+      "job_title": "Product Data Analyst",
+      "archetype": "partial_exp_gap",
+      "true_label": "Suitable",
+      "pred_label": "Partially Suitable",
+      "true_score": 80.34,
+      "pred_score": 68.33,
+      "resume_snippet": "Candidate Profile Education: B.Tech in Information Technology Work History (2025 - Present): Data Analyst at TechCorp. Technical Skills: data visualization | looker | pandas | sql  Experience Highlights: - Delivered data"
+    },
+    {
+      "pair_id": "44dc68310a",
+      "job_category": "Backend Engineering",
+      "job_title": "Backend Software Engineer",
+      "archetype": "partial_exp_gap",
+      "true_label": "Partially Suitable",
+      "pred_label": "Suitable",
+      "true_score": 66.28,
+      "pred_score": 77.16,
+      "resume_snippet": "Candidate Profile Education: B.E. in Information Technology Professional Experience: 0 months working on distributed systems. Technical Skills: docker | graphql | microservices | python | RESTful APIs  Experience Highlig"
+    },
+    {
+      "pair_id": "f995b67126",
+      "job_category": "DevOps / Cloud",
+      "job_title": "Platform Engineer",
+      "archetype": "partial_exp_gap",
+      "true_label": "Suitable",
+      "pred_label": "Partially Suitable",
+      "true_score": 72.2,
+      "pred_score": 82.82,
+      "resume_snippet": "Candidate Profile Education: B.S. in Information Systems Work History (2025 - Present): Platform Engineer at TechCorp. Technical Skills: aws, bash, ci/cd, iam, Kubernetes, python  Experience Highlights: - Delivered high "
+    }
+  ]
+}
